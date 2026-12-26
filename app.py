@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-import database as db
+import promotion_database as db
 
 
 st.set_page_config(page_title="Gaudium Vitae 2026", page_icon="🎓", layout="wide")
