@@ -382,6 +382,7 @@ def participation_form(students: list[dict], concepts: list[dict]) -> None:
         "Vestuario del Baile de la Promoción – Tarifa 3",
         "Vestuario del Baile de la Promoción – Tarifa 4",
         "Regalo y flores para Miss Liliana y Miss Viviana",
+        "Regalo y flores para Miss Liliana y Miss Viviana – Tarifa 2",
     }:
         with st.form(f'commitment_cost_{selected["id"]}'):
             cost = st.number_input(
