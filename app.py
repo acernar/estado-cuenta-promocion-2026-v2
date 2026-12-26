@@ -279,6 +279,35 @@ def student_form() -> None:
         st.rerun()
 
 
+def fiesta_guarantee_rollback() -> None:
+    with st.expander("Revertir lote de garantía de Fiesta"):
+        movements = db.fiesta_guarantee_movements()
+        if not movements:
+            st.info("El lote no tiene créditos activos.")
+            return
+        total = sum(Decimal(str(row["amount"])) for row in movements)
+        st.write(f"{len(movements)} créditos activos por {money(total)} en total.")
+        with st.form("fiesta_guarantee_rollback"):
+            reason = st.text_input("Motivo de la reversión")
+            confirm = st.checkbox("Confirmo la reversión de todos los créditos activos del lote")
+            submitted = st.form_submit_button("Revertir lote")
+        if not submitted:
+            return
+        if not confirm or not reason.strip():
+            st.warning("Confirma la reversión e indica el motivo.")
+            return
+        for movement in movements:
+            try:
+                db.void_movement(movement["id"], f"Reversión lote garantía Fiesta: {reason}")
+            except Exception:
+                continue
+        remaining = db.fiesta_guarantee_movements()
+        if remaining:
+            st.error(f"Quedan {len(remaining)} créditos activos. Puedes volver a intentar la reversión.")
+        else:
+            st.success("Lote revertido. El historial se conservó.")
+
+
 def void_form(students: list[dict]) -> None:
     student_labels = {
         f'{student["full_name"]} · {student["access_code"]}': student["id"]
@@ -347,6 +376,24 @@ def participation_form(students: list[dict], concepts: list[dict]) -> None:
     concept_by_label = {c["name"]: c for c in commitments}
     selected_label = st.selectbox("Compromiso", concept_by_label, key="participant_concept")
     selected = concept_by_label[selected_label]
+    if selected["name"] in {
+        "Vestuario del Baile de la Promoción",
+        "Regalo y flores para Miss Liliana y Miss Viviana",
+    }:
+        with st.form(f'commitment_cost_{selected["id"]}'):
+            cost = st.number_input(
+                "Costo por alumno (S/)", min_value=0.0,
+                value=float(selected["target_amount"]), step=0.01, format="%.2f",
+            )
+            save_cost = st.form_submit_button("Guardar costo")
+        if save_cost:
+            try:
+                db.update_commitment_cost(selected["id"], cost)
+            except Exception:
+                st.error("No se pudo guardar el costo. Inténtalo nuevamente.")
+            else:
+                selected["target_amount"] = cost
+                st.success(f"Costo actualizado a {money(cost)}.")
     current = set(db.assigned_student_ids(selected["id"]))
     student_by_label = {f'{s["full_name"]} · {s["access_code"]}': s["id"] for s in students}
     defaults = [label for label, student_id in student_by_label.items() if student_id in current]
@@ -385,6 +432,7 @@ def admin() -> None:
             st.info("No hay movimientos registrados.")
         else:
             st.dataframe(movements, hide_index=True, use_container_width=True)
+        fiesta_guarantee_rollback()
         void_form(students)
         st.caption("Las correcciones se harán por anulación; nunca se borrará el historial.")
     with tab3:

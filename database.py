@@ -131,6 +131,16 @@ def create_concept(data: dict[str, Any]) -> None:
     get_client().table("concepts").insert(data).execute()
 
 
+def update_commitment_cost(concept_id: str, amount: float) -> None:
+    result = (
+        get_client().table("concepts").update({"target_amount": amount})
+        .eq("id", concept_id).eq("category", "compromiso").eq("active", True)
+        .execute()
+    )
+    if not result.data:
+        raise ValueError("Compromiso activo no encontrado")
+
+
 def concept_exists(name: str, category: str) -> bool:
     rows = (
         get_client().table("concepts").select("id")
@@ -175,6 +185,17 @@ def void_movement(movement_id: str, reason: str) -> None:
     get_client().rpc(
         "void_movement", {"p_movement_id": movement_id, "p_reason": reason.strip()}
     ).execute()
+
+
+FIESTA_GUARANTEE_BATCH = "Lote garantia fiesta 2026 / devolución S/ 7.70"
+
+
+def fiesta_guarantee_movements() -> list[dict[str, Any]]:
+    return (
+        get_client().table("movements").select("id,amount")
+        .eq("note", FIESTA_GUARANTEE_BATCH).eq("movement_type", "ingreso")
+        .eq("status", "activo").execute().data
+    )
 
 
 def export_excel() -> bytes:
