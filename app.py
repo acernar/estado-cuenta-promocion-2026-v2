@@ -378,6 +378,8 @@ def participation_form(students: list[dict], concepts: list[dict]) -> None:
     selected = concept_by_label[selected_label]
     if selected["name"] in {
         "Vestuario del Baile de la Promoción",
+        "Vestuario del Baile de la Promoción – Tarifa 2",
+        "Vestuario del Baile de la Promoción – Tarifa 3",
         "Regalo y flores para Miss Liliana y Miss Viviana",
     }:
         with st.form(f'commitment_cost_{selected["id"]}'):
