@@ -142,6 +142,12 @@ def consultation() -> None:
     ):
         st.info("**Garantía de Fiesta acreditada: S/ 7.70.** Este importe ya está incluido en tus fondos acumulados.")
 
+    if any(item["name"] == "Anuario" for item in visible_commitments):
+        st.info(
+            "**Descuento en el Anuario.** La toga se usó un solo día de los dos previstos. "
+            "Los S/ 20.00 del día que no se usó ya se descontaron del precio del Anuario."
+        )
+
     st.subheader("Compromisos")
     commitments = pd.DataFrame(visible_commitments)
     if commitments.empty:
@@ -168,12 +174,6 @@ def consultation() -> None:
                 "Abonado": st.column_config.NumberColumn(format="S/ %.2f"),
                 "Pendiente": st.column_config.NumberColumn(format="S/ %.2f"),
             },
-        )
-
-    if any(item["name"] == "Anuario" for item in visible_commitments):
-        st.caption(
-            "**Anuario.** El costo ya incluye un descuento de S/ 20.00 por el segundo "
-            "día de alquiler de la toga. Se habían previsto dos días y solo se utilizó uno."
         )
 
     with st.expander("Ver movimientos"):
