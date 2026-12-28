@@ -144,8 +144,8 @@ def consultation() -> None:
 
     if any(item["name"] == "Anuario" for item in visible_commitments):
         st.info(
-            "**Descuento en el Anuario.** La toga se usó un solo día de los dos previstos. "
-            "Los S/ 20.00 del día que no se usó ya se descontaron del precio del Anuario."
+            "**Anuario.** Se habían previsto dos días de alquiler de la toga, pero solo se utilizó uno. "
+            "El costo del Anuario ya incluye el descuento de S/ 20.00 por el día no utilizado."
         )
 
     st.subheader("Compromisos")
