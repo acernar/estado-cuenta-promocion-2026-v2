@@ -134,6 +134,14 @@ def consultation() -> None:
     else:
         f.metric("Saldo pendiente", money(total_pending))
 
+    if any(
+        movement["Concepto"] == "Devolución de garantía de Fiesta"
+        and movement["Tipo"] == "ingreso"
+        and Decimal(str(movement["Monto"])) == Decimal("7.70")
+        for movement in statement["movements"]
+    ):
+        st.info("**Garantía de Fiesta acreditada: S/ 7.70.** Este importe ya está incluido en tus fondos acumulados.")
+
     st.subheader("Compromisos")
     commitments = pd.DataFrame(visible_commitments)
     if commitments.empty:
@@ -160,6 +168,12 @@ def consultation() -> None:
                 "Abonado": st.column_config.NumberColumn(format="S/ %.2f"),
                 "Pendiente": st.column_config.NumberColumn(format="S/ %.2f"),
             },
+        )
+
+    if any(item["name"] == "Anuario" for item in visible_commitments):
+        st.caption(
+            "**Anuario.** El costo ya incluye un descuento de S/ 20.00 por el segundo "
+            "día de alquiler de la toga. Se habían previsto dos días y solo se utilizó uno."
         )
 
     with st.expander("Ver movimientos"):
