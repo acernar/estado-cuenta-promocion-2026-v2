@@ -143,9 +143,9 @@ def consultation() -> None:
         st.info("**Garantía de Fiesta acreditada: S/ 7.70.** Este importe ya está incluido en tus fondos acumulados.")
 
     if any(item["name"] == "Anuario" for item in visible_commitments):
-        st.info(
-            "**Anuario.** Se habían previsto dos días de alquiler de la toga, pero solo se utilizó uno. "
-            "El costo del Anuario ya incluye el descuento de S/ 20.00 por el día no utilizado."
+        st.caption(
+            "**Anuario:** Se descontaron S/ 20.00 del costo por el día de alquiler de toga "
+            "que no se usó. Si ya lo habías pagado completo, esos S/ 20.00 volvieron a tu saldo."
         )
 
     st.subheader("Compromisos")
