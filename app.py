@@ -144,8 +144,9 @@ def consultation() -> None:
 
     if any(item["name"] == "Anuario" for item in visible_commitments):
         st.caption(
-            ":blue[**Anuario:** Se descontaron S/ 20.00 del costo por el día de alquiler de toga "
-            "que no se usó. Si ya lo habías pagado completo, esos S/ 20.00 volvieron a tu saldo.]"
+            ":blue[**Anuario.** Se había previsto alquilar la toga por dos días, pero solo se usó uno. "
+            "Por eso, el costo del Anuario bajó S/ 20.00. Si ya habías pagado el costo completo, "
+            "esos S/ 20.00 quedaron a tu favor.]"
         )
 
     st.subheader("Compromisos")
